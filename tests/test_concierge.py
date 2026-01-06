@@ -117,15 +117,18 @@ def run_test_case(test_case: TestCase, db_path: str) -> dict:
         # Run the agent with the test query
         result = concierge_agent.run_sync(test_case.query, deps=db_path)
         
+        # Extract the output text from the result
+        output_text = result.output if hasattr(result, 'output') else str(result)
+        
         logger.info(f"\n--- RESULT ---")
-        logger.info(result.data)
+        logger.info(output_text)
         logger.info(f"{'='*80}\n")
         
         return {
             "name": test_case.name,
             "query": test_case.query,
             "status": "PASSED",
-            "result": result.data
+            "result": output_text
         }
         
     except Exception as e:
